@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚢 Titanic Survival Prediction</h1>
+            <p>Enter passenger details to predict their survival chances</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-container">
+                <form id="predictionForm">
+                    <div class="form-group">
+                        <label for="pclass">Passenger Class:</label>
+                        <select id="pclass" name="Pclass" required>
+                            <option value="1">1st Class (Upper)</option>
+                            <option value="2">2nd Class (Middle)</option>
+                            <option value="3" selected>3rd Class (Lower)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Gender:</label>
+                        <select id="sex" name="Sex" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="Age" min="0" max="100" value="30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sibsp">Number of Siblings/Spouses Aboard:</label>
+                        <input type="number" id="sibsp" name="SibSp" min="0" max="10" value="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parch">Number of Parents/Children Aboard:</label>
+                        <input type="number" id="parch" name="Parch" min="0" max="10" value="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fare">Fare (in GBP):</label>
+                        <input type="number" id="fare" name="Fare" min="0" step="0.01" value="32.20" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="embarked">Port of Embarkation:</label>
+                        <select id="embarked" name="Embarked" required>
+                            <option value="S">Southampton (S)</option>
+                            <option value="C">Cherbourg (C)</option>
+                            <option value="Q">Queenstown (Q)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="predict-btn">🔮 Predict Survival</button>
+                </form>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <div class="result-card">
+                    <h2>📊 Prediction Result</h2>
+                    <div class="result-content">
+                        <div class="survival-status" id="survivalStatus"></div>
+                        <div class="confidence" id="confidence"></div>
+                        <div class="probabilities">
+                            <div class="prob-bar">
+                                <span>Survived:</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill survived" id="survivedProb" style="width: 0%"></div>
+                                </div>
+                                <span id="survivedProbText">0%</span>
+                            </div>
+                            <div class="prob-bar">
+                                <span>Not Survived:</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill not-survived" id="notSurvivedProb" style="width: 0%"></div>
+                                </div>
+                                <span id="notSurvivedProbText">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="reset-btn" onclick="resetForm()">🔄 New Prediction</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
